@@ -102,26 +102,63 @@ def test_questions_d_evaluation_portent_sur_le_corpus():
             assert all(eval.simplifier(m) in texte for m in q["mots_cles"]), q["question"]
 
 
-def test_routes_et_refus():
-    from api.main import app
-    client = TestClient(app)  # adresse « testclient » : ce n'est pas le poste local
-    assert client.post("/v1/rag/ask", json={"question": "ok"}).status_code == 422
-    assert client.post("/v1/rag/ingest").status_code == 403
-
-
-def test_reindexation_refusee_depuis_un_autre_site():
-    from api.main import app
-    client = TestClient(app, client=("127.0.0.1", 50000))
-    assert client.post("/v1/rag/ingest", headers={"Origin": "https://exemple.org"}).status_code == 403
-
-
-def test_panne_du_modele_repond_503(monkeypatch):
+@pytest.fixture
+def routes():
+    """Le module des routes et un client qui appelle depuis le poste local."""
     from api import rag_router
     from api.main import app
 
-    def panne(*_):
-        raise RuntimeError("détail interne")
+    return rag_router, TestClient(app, client=("127.0.0.1", 50000))
 
-    monkeypatch.setattr(rag_router, "repondre", panne)
-    reponse = TestClient(app).post("/v1/rag/ask", json={"question": "Quel port utilise Ollama ?"})
+
+def en_panne(*_):
+    raise RuntimeError("détail interne")
+
+
+def test_question_trop_courte_refusee(routes):
+    assert routes[1].post("/v1/rag/ask", json={"question": "ok"}).status_code == 422
+
+
+def test_ask_renvoie_la_reponse_et_ses_citations(routes, monkeypatch):
+    module, client = routes
+    monkeypatch.setattr(module, "repondre", lambda question, k, tp: {"answer": VALIDE, "k": k, "tp": tp})
+    corps = client.post("/v1/rag/ask", json={"question": "Quel port ?", "tp": "TP7"}).json()
+    assert corps["answer"]["citations"][0]["source"] == "TP7.md"
+    assert (corps["k"], corps["tp"]) == (4, "TP7")
+
+
+def test_stats_decrit_l_index(routes, monkeypatch):
+    module, client = routes
+    monkeypatch.setattr(module, "collection", lambda: SimpleNamespace(count=lambda: 43))
+    monkeypatch.setattr(module, "LLM_BASE_URL", "https://api.exemple.org/v1")
+    corps = client.get("/v1/rag/stats").json()
+    assert corps["chunks"] == 43 and corps["local"] is False
+
+
+def test_reindexation_acceptee_depuis_le_poste(routes, monkeypatch):
+    module, client = routes
+    monkeypatch.setattr(module, "ingerer", lambda vider: {"chunks": 43, "vider": vider})
+    reponse = client.post("/v1/rag/ingest?vider=true", headers={"Origin": "http://localhost:8502"})
+    assert reponse.json() == {"chunks": 43, "vider": True}
+
+
+def test_reindexation_refusee_depuis_une_autre_machine():
+    from api.main import app
+    assert TestClient(app, client=("192.168.1.20", 50000)).post("/v1/rag/ingest").status_code == 403
+
+
+def test_reindexation_refusee_depuis_un_autre_site(routes):
+    reponse = routes[1].post("/v1/rag/ingest", headers={"Origin": "https://exemple.org"})
+    assert reponse.status_code == 403
+
+
+@pytest.mark.parametrize("fonction, methode, chemin, corps", [
+    ("collection", "GET", "/v1/rag/stats", None),
+    ("repondre", "POST", "/v1/rag/ask", {"question": "Quel port utilise Ollama ?"}),
+    ("ingerer", "POST", "/v1/rag/ingest", None),
+])
+def test_panne_repond_503_sans_detail_interne(routes, monkeypatch, fonction, methode, chemin, corps):
+    module, client = routes
+    monkeypatch.setattr(module, fonction, en_panne)
+    reponse = client.request(methode, chemin, json=corps)
     assert reponse.status_code == 503 and "détail interne" not in reponse.text
