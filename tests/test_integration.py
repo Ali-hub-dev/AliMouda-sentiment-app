@@ -33,9 +33,8 @@ def test_demarrage_reel_charge_le_modele(client):
 def test_modele_absent_refuse_de_demarrer(monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
 
-    import api.model  # noqa: F401  (ajoute src/ au chemin d'import, pour « predict »)
-    import predict
     from api.main import app
+    from sentiment_app import predict
 
     monkeypatch.setattr(predict, "MODELE", tmp_path / "absent.joblib")
     predict.charger_modele.cache_clear()
