@@ -8,6 +8,7 @@ version publiée comme paquet.
 - Données versionnées avec DVC, expériences suivies dans MLflow, promotion du meilleur candidat.
 - Explication des prédictions (SHAP), mesure du biais par groupe d'avis, deux graphiques dans la page.
 - Fiche modèle : `docs/fiche-modele.md`.
+- Images Docker de l'API et de la page, lancées par Compose avec MLflow en option ; `MODEL_PATH` indique le modèle.
 
 ## 0.6.0 (TP6) : le paquet
 

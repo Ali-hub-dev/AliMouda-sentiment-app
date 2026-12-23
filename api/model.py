@@ -3,11 +3,16 @@
 L'API n'entraîne rien et ne connaît pas scikit-learn : elle appelle la fonction
 predict() du paquet sentiment_app, qui charge le modèle une seule fois.
 """
+import logging
 from typing import Literal, TypedDict
 
 from api.schemas import Etiquette
-from sentiment_app.predict import charger_modele
+from sentiment_app.predict import charger_modele, chemin_modele
 from sentiment_app.predict import predict as _predict
+
+logger = logging.getLogger("sentiment_api")
+
+MODEL_PATH = chemin_modele()  # lu dans l'environnement : le conteneur n'a pas le modèle au même endroit
 
 # Sous cette confiance, l'API s'abstient et l'avis part vers un humain (voir docs/semaine4.md)
 SEUIL_ABSTENTION = 0.60
@@ -35,6 +40,7 @@ class SentimentClassifier:
         classes = set(charger_modele().classes_)
         if classes != set(CORRESPONDANCE):
             raise RuntimeError(f"classes du modèle inattendues : {sorted(classes)}")
+        logger.info("Modèle lu dans %s", MODEL_PATH)
 
     def predict(self, text: str) -> Prediction:
         """Renvoie l'étiquette du contrat, la confiance et un aperçu du texte."""

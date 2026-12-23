@@ -28,8 +28,8 @@ class PredictionModele(TypedDict):
 
 
 def chemin_modele() -> Path:
-    """SENTIMENT_MODELE si elle est définie, sinon le modèle du dépôt."""
-    ailleurs = os.environ.get("SENTIMENT_MODELE")
+    """SENTIMENT_MODELE, sinon MODEL_PATH (l'image Docker), sinon le modèle du dépôt."""
+    ailleurs = os.environ.get("SENTIMENT_MODELE") or os.environ.get("MODEL_PATH")
     return Path(ailleurs) if ailleurs else MODELE
 
 

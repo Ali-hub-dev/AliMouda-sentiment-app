@@ -29,6 +29,19 @@ python -m pytest -q
 Sous Linux ou macOS, activez l'environnement avec `source .venv/bin/activate`. Le modèle n'est pas dans Git :
 `src/train.py` le reconstruit en quelques secondes. Pour contribuer, lancez aussi `pre-commit install`.
 
+## Avec Docker
+
+Il faut Docker Desktop, et le modèle dans `models/` (`python src/make_demo.py`, puis `python src/train.py`).
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build --wait
+```
+
+La page s'ouvre sur `http://localhost:8501` et l'API sur `http://localhost:8000/docs`. MLflow est facultatif :
+`docker compose --profile tracking up -d`, puis `http://localhost:5000`. Si un port est déjà pris, changez-le dans
+`.env`. Arrêt : `docker compose --profile tracking down`. Test de réception : `python scripts/smoke_test.py`.
+
 ## Utilisation
 
 | Besoin | Commande |
@@ -71,6 +84,8 @@ sentiment-app/
 ├── models/           mesures versionnées ; les modèles restent hors de Git
 ├── docs/             fiches de cadrage, notes de chaque semaine, fiche modèle
 ├── dvc.yaml, params.yaml, dvc.lock     pipeline reproductible
+├── Dockerfile, docker-compose.yml      API, page et MLflow en conteneurs
+├── etapes/           versions intermédiaires du Dockerfile (TP6)
 ├── RAPPORT.md        rapport MLflow et DVC
 └── CHANGELOG.md      journal des versions
 ```
