@@ -13,9 +13,12 @@ build/
 models/*
 !models/.gitkeep
 !models/metrics.json
-data/*
+!models/candidat_metrics.json
+# « ?* » et non « * » : sinon DVC croit tout le dossier ignoré et ne voit pas data/*.dvc
+data/?*
 !data/.gitkeep
 !data/sample_reviews.csv
+!data/*.dvc
 mlruns/
 mlflow.db
 
