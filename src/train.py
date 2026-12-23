@@ -14,7 +14,6 @@ dédoublonnées de data/prepared. src/promote.py choisit ensuite le meilleur can
 import argparse
 import json
 import os
-from datetime import date
 from pathlib import Path
 
 import joblib
@@ -149,7 +148,6 @@ def main() -> int:
     joblib.dump(pipeline, MODELE)
     METRIQUES.write_text(json.dumps({
         "source": source,
-        "date": date.today().isoformat(),
         "n_train": len(X_train),
         "n_test": len(X_test),
         "f1_macro": round(f1, 4),

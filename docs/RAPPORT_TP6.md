@@ -1,6 +1,6 @@
 # Rapport de TP6 : conteneuriser l'API et la déployer avec Docker Compose
 
-Ali Mouda, projet individuel, 23 décembre 2026. Windows 11, Docker 29.1.2, Compose 2.40.3.
+Ali Mouda, projet individuel. Windows 11, Docker 29.1.2, Compose 2.40.3.
 
 ## 1. Mesures
 

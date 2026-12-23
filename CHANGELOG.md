@@ -9,6 +9,7 @@ version publiée comme paquet.
 - Explication des prédictions (SHAP), mesure du biais par groupe d'avis, deux graphiques dans la page.
 - Fiche modèle : `docs/fiche-modele.md`.
 - Images Docker de l'API et de la page, lancées par Compose avec MLflow en option ; `MODEL_PATH` indique le modèle.
+- Assistant du cours : RAG local avec citations vérifiées, abstention, évaluation et page de questions.
 
 ## 0.6.0 (TP6) : le paquet
 

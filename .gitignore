@@ -41,3 +41,7 @@ htmlcov/
 .ruff_cache/
 !data/jeu_or.csv
 !data/avis_exemple.csv
+
+# RAG (TP7) : le corpus et les questions sont suivis, l'index data/chroma se reconstruit
+!data/corpus/
+!data/eval/

@@ -5,6 +5,7 @@ Doc    : http://localhost:8000/docs
 """
 import logging
 from contextlib import asynccontextmanager
+from importlib.util import find_spec
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -41,6 +42,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+if find_spec("rag"):  # absent de l'image Docker et du paquet, qui ne servent que le sentiment
+    from api.rag_router import router as rag_router
+
+    app.include_router(rag_router)
 
 
 def _classifier():

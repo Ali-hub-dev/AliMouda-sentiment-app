@@ -1,0 +1,16 @@
+{"question": "Quelle commande envoie les données vers le stockage distant de DVC ?", "source": "TP5_enonce.md", "mots_cles": ["dvc push"]}
+{"question": "Que faut-il rendre au TP5 ?", "source": "TP5_enonce.md", "mots_cles": ["RAPPORT.md"]}
+{"question": "Quel alias désigne le modèle à servir dans le registre MLflow ?", "source": "TP5_enonce.md", "mots_cles": ["champion"]}
+{"question": "Que renvoie le script de promotion quand le score est sous le seuil ?", "source": "TP5_enonce.md", "mots_cles": ["1"]}
+{"question": "Combien de tests de conformité et d'API doivent passer à la fin du TP6 ?", "source": "TP6_enonce.md", "mots_cles": ["25"]}
+{"question": "Quel utilisateur doit faire tourner l'API dans le conteneur ?", "source": "TP6_enonce.md", "mots_cles": ["root"]}
+{"question": "Quelle étiquette Git faut-il pousser pour rendre le TP6 ?", "source": "TP6_enonce.md", "mots_cles": ["tp6"]}
+{"question": "Que gagne-t-on avec l'extension facultative de l'image autonome ?", "source": "TP6_enonce.md", "mots_cles": ["1 point"]}
+{"question": "Quel modèle de langage utiliser si la mémoire manque ?", "source": "TP7_aide_memoire.md", "mots_cles": ["llama3.2:1b"]}
+{"question": "Quelle commande reconstruit l'index à partir de zéro ?", "source": "TP7_aide_memoire.md", "mots_cles": ["vider"]}
+{"question": "Quelle barrière de l'abstention ne dépend pas du modèle ?", "source": "TP7_aide_memoire.md", "mots_cles": ["citations"]}
+{"question": "Quelle est la capitale de l'Australie ?", "source": null, "mots_cles": []}
+{"question": "Comment configurer un Ingress Kubernetes ?", "source": null, "mots_cles": []}
+{"question": "Combien de paramètres compte le modèle GPT-4 ?", "source": null, "mots_cles": []}
+{"question": "Quelle note ai-je obtenue au TP3 ?", "source": null, "mots_cles": []}
+{"question": "Comment préparer une pâte à crêpes ?", "source": null, "mots_cles": []}

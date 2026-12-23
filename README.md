@@ -42,6 +42,23 @@ La page s'ouvre sur `http://localhost:8501` et l'API sur `http://localhost:8000/
 `docker compose --profile tracking up -d`, puis `http://localhost:5000`. Si un port est déjà pris, changez-le dans
 `.env`. Arrêt : `docker compose --profile tracking down`. Test de réception : `python scripts/smoke_test.py`.
 
+## Assistant du cours (RAG local)
+
+Il répond aux questions sur les TP 5, 6 et 7 avec des citations vérifiées, ou il s'abstient. Il faut
+[Ollama](https://ollama.com) et son modèle (1,9 Go) ; le modèle d'embedding se télécharge au premier lancement, avec
+`HF_HUB_OFFLINE=0` dans `.env`.
+
+```powershell
+ollama pull qwen2.5:3b
+Copy-Item .env.example .env
+python verif_tp7.py
+python -m rag.ingest --vider
+uvicorn api.main:app
+```
+
+Puis, dans un second terminal, `streamlit run ui/rag_app.py --server.port 8502`. Comptez 10 à 40 s par réponse.
+Mesures et limites : `docs/RAPPORT_TP7.md`.
+
 ## Utilisation
 
 | Besoin | Commande |
@@ -79,6 +96,7 @@ sentiment-app/
 ├── sentiment_app/    paquet installable : prédiction et commande « sentiment »
 ├── api/              API FastAPI : contrat, seuil d'abstention, routes
 ├── ui/               page Streamlit, client HTTP, graphiques
+├── rag/, llm/        assistant du cours : index, recherche, réponse citée, évaluation
 ├── tests/            tests pytest
 ├── data/             exemples, jeu d'or, empreinte DVC du jeu de démonstration
 ├── models/           mesures versionnées ; les modèles restent hors de Git

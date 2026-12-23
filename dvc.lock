@@ -31,8 +31,8 @@ stages:
       nfiles: 2
     - path: src/train.py
       hash: md5
-      md5: bb6d57d7a4505f0b6bec4db64c9c4bfc
-      size: 7056
+      md5: 4671525b495178d9e8854d338d81d067
+      size: 6988
     params:
       params.yaml:
         train.min_df: 2
@@ -41,7 +41,7 @@ stages:
     outs:
     - path: models/candidat.joblib
       hash: md5
-      md5: a1e043821df5f23f23c0b7711c10e08f
+      md5: 127b6e58d5bdaf37c5829a12f3a5341b
       size: 10241
     - path: models/candidat_metrics.json
       hash: md5

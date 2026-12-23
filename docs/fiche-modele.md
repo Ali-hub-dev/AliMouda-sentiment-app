@@ -3,7 +3,7 @@
 ## Identité du modèle
 
 Classifieur de sentiment du paquet `sentiment-app`, version 0.6.0. TF-IDF (mots et paires de mots) suivi d'une
-régression logistique, entraîné le 23 décembre 2026 avec scikit-learn 1.5 sur le jeu de démonstration.
+régression logistique, entraîné avec scikit-learn 1.5 sur le jeu de démonstration.
 
 ## Usage prévu
 
