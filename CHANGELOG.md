@@ -3,6 +3,12 @@
 Le numéro de version suit les TP : 0.N.0 à la fin du TP N. L'étiquette Git `v0.6.0` marque la première
 version publiée comme paquet.
 
+## Non publié
+
+- Données versionnées avec DVC, expériences suivies dans MLflow, promotion du meilleur candidat.
+- Explication des prédictions (SHAP), mesure du biais par groupe d'avis, deux graphiques dans la page.
+- Fiche modèle : `docs/fiche-modele.md`.
+
 ## 0.6.0 (TP6) : le paquet
 
 - Pour celui qui installe : une roue et une commande, `sentiment` (`--version`, `predict`, `serve`, `ui`).

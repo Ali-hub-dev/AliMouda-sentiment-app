@@ -1,70 +1,78 @@
-# sentiment-app : dépôt du binôme
+# sentiment-app : analyse de sentiment d'avis clients
 
-Application fil rouge du cours *Développement et déploiement d'applications intelligentes*.
-Ce dépôt grandit chaque semaine ; la semaine 1 met en place le cadrage et l'environnement. Rien n'est jeté.
+Application fil rouge du cours *Développement et déploiement d'applications intelligentes*. Elle classe un avis
+en français : **positif**, **négatif**, ou **à vérifier par un humain** quand le modèle hésite. Le but : traiter
+en premier les avis négatifs.
 
-## Démarrage rapide
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+```mermaid
+flowchart LR
+    U[Agent] --> P[Page Streamlit<br>ui/]
+    P -->|HTTP| A[API FastAPI<br>api/]
+    C[Commande sentiment<br>sentiment_app/cli.py] --> R[api/model.py<br>seuil d'abstention]
+    A --> R --> M[(models/sentiment.joblib)]
+    D[data/demo_reviews.csv] -->|src/train.py| M
+    D -->|dvc repro| K[Modèle candidat] --> F[MLflow<br>alias champion]
 ```
 
-Puis vérifiez :
+## Installation (Windows, Python 3.11)
 
-```bash
-python scripts/check_setup.py    # diagnostic lisible : versions, dossiers, Git, fiches
-pytest -q                        # les mêmes vérifications, sous forme de tests
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt -r requirements-dev.txt
+pip install -e .
+python src/make_demo.py
+python src/train.py
+python -m pytest -q
 ```
 
-**Au premier lancement, `pytest` affiche `3 failed, 31 passed, 4 skipped` : c'est normal.** Les trois échecs sont les fiches de cadrage encore vides, les quatre tests ignorés attendent que le dépôt Git existe. En fin de TP, la même commande affiche `38 passed`.
+Sous Linux ou macOS, activez l'environnement avec `source .venv/bin/activate`. Le modèle n'est pas dans Git :
+`src/train.py` le reconstruit en quelques secondes. Pour contribuer, lancez aussi `pre-commit install`.
 
-Les scripts `scripts/setup.sh` (Linux, macOS, Git Bash) et `scripts/setup.ps1` (Windows) font l'installation et le diagnostic en une commande.
+## Utilisation
 
-## Par où commencer
-
-| Fichier | Quand le lire |
+| Besoin | Commande |
 | --- | --- |
-| `MARCHE-A-SUIVRE.md` | Pendant la séance : huit étapes, huit contrôles, les résultats attendus |
-| `TP1-ENONCE.md` | L'énoncé du TP : objectifs, livrables, grille de notation |
-| `TESTS.md` | La démarche de test en détail, et les trois états de référence |
-| `AIDE-GIT.md` | Les commandes Git du TP et la résolution d'un conflit |
-| `DEPANNAGE.md` | Quand quelque chose échoue |
-| `docs/cadrage/GRILLE-DE-DECISION.md` | Pendant la partie A, pour remplir les fiches |
-| `exemples/README.md` | Après le TP, pour voir à quoi ressembleront les semaines 2 et 5 |
+| Classer un avis | `sentiment predict "Livraison rapide, très satisfait"` |
+| Lancer l'API, documentation sur `http://localhost:8000/docs` | `sentiment serve` |
+| Lancer la page web, l'API étant démarrée | `sentiment ui` |
+| Voir les performances et les erreurs | `python src/evaluate.py` |
+| Expliquer une prédiction | `python src/expliquer.py "Votre avis"` |
+| Mesurer les écarts entre groupes d'avis | `python src/biais.py` |
+| Rejouer le pipeline de données | `dvc repro` |
+| Promouvoir la meilleure expérience | `python src/promote.py` |
+| Ouvrir MLflow | `mlflow ui --backend-store-uri sqlite:///mlflow.db` |
 
-## Raccourcis
+Variables d'environnement, décrites dans `.env.example` : `API_URL` (adresse de l'API pour la page) et
+`SENTIMENT_MODELE` (chemin du modèle si le paquet est installé hors du dépôt).
 
-Sous Linux, macOS et Git Bash, un `Makefile` évite de retaper les commandes :
+## Résultats
 
-```bash
-make setup          # venv, dépendances, diagnostic
-make check          # diagnostic seul
-make test           # les 38 tests
-make test-cadrage   # les 12 tests des fiches
-make verif URL=https://github.com/<organisation>/sentiment-app.git
-make exemple-ml     # entraîne le modèle d'exemple (facultatif)
-make help           # la liste complète
-```
+| Mesure | Démonstration (modèle servi) | Allociné |
+| --- | ---: | ---: |
+| Avis de test | 58 | 4 000 |
+| F1 macro | 0,879 | 0,920 |
+| Rappel des négatifs | 0,931 | 0,911 |
+
+**Limites.** Le jeu de démonstration contient des doublons entre l'entraînement et le test : sans eux, le F1
+tombe à 0,791 (voir `RAPPORT.md`). Le modèle comprend mal les avis qui se retournent (« bien, mais… »), la
+négation et l'ironie. Détails dans `docs/fiche-modele.md`.
 
 ## Structure
 
 ```text
 sentiment-app/
-├── README.md, MARCHE-A-SUIVRE.md, TP1-ENONCE.md, TESTS.md, AIDE-GIT.md, DEPANNAGE.md
-├── Makefile              # raccourcis (optionnel)
-├── requirements.txt      # dépendances du semestre, versions figées
-├── .gitignore, .env.example, .editorconfig, pytest.ini
-├── .vscode/              # interpréteur et tests préconfigurés
-├── data/                 # jeux de données (DVC à partir de la semaine 7)
-├── models/               # modèles entraînés (jamais dans Git)
-├── app/                  # API FastAPI (semaine 3)
-├── ui/                   # interface Streamlit (semaine 5)
-├── tests/                # pytest : 23 + 12 + 3 = 38 tests en semaine 1
-├── scripts/              # setup, diagnostic, création de fiche, init du dépôt, clone de vérification
-├── notebooks/            # variante Colab du TP1
-└── docs/cadrage/         # fiches de cadrage, exemple corrigé, grille, banque de cas
+├── src/              données, entraînement, évaluation, explication, biais, promotion
+├── sentiment_app/    paquet installable : prédiction et commande « sentiment »
+├── api/              API FastAPI : contrat, seuil d'abstention, routes
+├── ui/               page Streamlit, client HTTP, graphiques
+├── tests/            tests pytest
+├── data/             exemples, jeu d'or, empreinte DVC du jeu de démonstration
+├── models/           mesures versionnées ; les modèles restent hors de Git
+├── docs/             fiches de cadrage, notes de chaque semaine, fiche modèle
+├── dvc.yaml, params.yaml, dvc.lock     pipeline reproductible
+├── RAPPORT.md        rapport MLflow et DVC
+└── CHANGELOG.md      journal des versions
 ```
 
 ## Membres du binôme

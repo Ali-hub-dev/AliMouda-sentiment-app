@@ -19,3 +19,7 @@ Le modèle additionne le poids des mots et des paires de mots sans savoir où il
 phrase : il ne voit donc pas que c'est la partie après « mais finalement » qui donne le verdict.
 Pour corriger ces erreurs, il faudrait une représentation qui tienne compte de l'ordre et du contexte,
 comme des embeddings de phrase ; en attendant, un avis à faible confiance doit être relu par un agent.
+
+Les termes les plus influents (`python src/expliquer.py`) comprennent des mots porteurs de sentiment, comme
+« cassé », mais aussi des mots-outils, « je », « en » ou « au » : le modèle a appris des tournures du jeu de
+démonstration, pas seulement le sentiment.

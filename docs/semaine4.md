@@ -45,3 +45,10 @@ indicatifs.
 - Aucun des 5 défauts de la partie 2 n'avait été signalé. mypy était muet car `predict()` renvoyait un
   `dict` sans type ; avec `TypedDict` et `Literal`, il a refusé `.upper()`, qui renvoie un `str` quelconque.
 - Ces outils vérifient la forme du code ; seuls les tests vérifient son comportement. Il faut les deux.
+
+## 6. Biais
+
+- Le modèle sert moins bien les avis avec un retournement : 10 justes sur 17 (0,588), contre 41 sur 41 pour les
+  avis directs. La longueur n'est pas la cause : les 10 avis longs sans retournement sont tous justes.
+- L'abstention protège le client, avec 2 erreurs restantes au lieu de 7, mais elle déplace le travail : 15 de ces
+  17 avis partent vers un agent.

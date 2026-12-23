@@ -13,5 +13,5 @@ mlflow==3.4.*
 dvc==3.67.*
 sqlalchemy==2.0.*
 sentence-transformers==3.2.*
-shap==0.46.*
+shap==0.51.*
 python-dotenv==1.0.*

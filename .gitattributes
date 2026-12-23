@@ -1,0 +1,2 @@
+# Fins de ligne LF partout : sous Windows, une conversion en CRLF changerait les empreintes de DVC
+* text=auto eol=lf
