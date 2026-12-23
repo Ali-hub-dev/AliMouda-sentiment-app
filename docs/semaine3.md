@@ -1,4 +1,4 @@
-# Semaine 3 : l'API, notes du binôme
+# Semaine 3 : l'API
 
 L'API sert le modèle de démonstration (F1 macro 0,879), le même que celui entraîné par la CI :
 `models/metrics.json` décrit donc ce modèle. Les mesures sur Allociné restent dans `semaine2.md`.

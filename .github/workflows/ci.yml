@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }          # tout l'historique : git shortlog compte les deux auteurs
+        with: { fetch-depth: 0 }          # tout l'historique : les tests lisent les auteurs et vérifient que .venv/ n'a jamais été commité
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Environnement virtuel et dépendances

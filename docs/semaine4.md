@@ -1,4 +1,4 @@
-# Semaine 4 : tests approfondis et qualité, notes du binôme
+# Semaine 4 : tests approfondis et qualité
 
 ## 1. Couverture
 

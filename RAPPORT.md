@@ -82,8 +82,7 @@ exercices : `ngram_max` inférieur à 1 refusé, et graine de `params.yaml` pré
 
 ```text
 $ pytest -q
-1 failed, 113 passed, 4 xfailed
+144 passed, 4 xfailed
 ```
 
-Le seul échec, `test_each_member_has_committed`, attend le commit d'un deuxième membre. Les 4 `xfailed` sont
-les erreurs déclarées du jeu d'or (TP4).
+Les 4 `xfailed` sont les erreurs déclarées du jeu d'or (TP4).

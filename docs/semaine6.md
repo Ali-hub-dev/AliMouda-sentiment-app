@@ -1,4 +1,4 @@
-# Semaine 6 : le paquet, notes du binôme
+# Semaine 6 : le paquet
 
 ## 1. Pourquoi le modèle n'est-il pas dans la roue ? Comment le paquet le trouve-t-il ?
 

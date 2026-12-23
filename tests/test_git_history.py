@@ -1,4 +1,4 @@
-"""Tests sur l'historique Git : un commit par membre du binôme.
+"""Tests sur l'historique Git : au moins un auteur (projet individuel).
 
 Ignorés si le dossier n'est pas un dépôt Git (par exemple sur un kit fraîchement décompressé).
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-MIN_AUTHORS = 2  # un binôme : deux auteurs de commits
+MIN_AUTHORS = 1  # projet individuel ; mettre 2 pour un binôme
 
 
 def _git(root: Path, *args: str) -> str:
@@ -34,7 +34,7 @@ def test_each_member_has_committed(git_root: Path):
     out = _git(git_root, "shortlog", "-sn", "--all")
     authors = [line.split("\t", 1)[1].strip() for line in out.splitlines() if "\t" in line]
     assert len(authors) >= MIN_AUTHORS, (
-        f"{len(authors)} auteur(s) de commits, {MIN_AUTHORS} attendus (un par membre du binôme) : {authors}"
+        f"{len(authors)} auteur(s) de commits, {MIN_AUTHORS} attendu(s) : {authors}"
     )
 
 

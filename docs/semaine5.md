@@ -1,4 +1,4 @@
-# Semaine 5 : l'interface, notes du binôme
+# Semaine 5 : l'interface
 
 ## 1. Pourquoi l'interface n'importe-t-elle jamais `predict()` ni le fichier `.joblib` ?
 

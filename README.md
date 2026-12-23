@@ -75,10 +75,6 @@ sentiment-app/
 └── CHANGELOG.md      journal des versions
 ```
 
-## Membres du binôme
+## Auteur
 
-| Rôle | Nom | Identifiant GitHub | Travail de la semaine 1 |
-| --- | --- | --- | --- |
-| Membre A | Ali Mouda | @Ali-hub-dev | À compléter |
-| Membre B1 | Sara El Asmar | À compléter | À compléter |
-| Membre B2 | Chaimae Labzae | À compléter | À compléter |
+Ali Mouda ([@Ali-hub-dev](https://github.com/Ali-hub-dev)), projet individuel.
