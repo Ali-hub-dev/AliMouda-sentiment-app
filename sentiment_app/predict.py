@@ -6,6 +6,7 @@ où il se trouve. Sans elle, c'est models/sentiment.joblib, à la racine du dép
 
 Usage :
   python src/predict.py "Livraison rapide, très satisfait"
+  python src/predict.py --registre "..."   # le modèle « champion » du registre MLflow
   >>> from predict import predict ; predict("texte")
 """
 import os
@@ -16,7 +17,9 @@ from typing import Literal, TypedDict
 
 import joblib
 
-MODELE = Path(__file__).resolve().parents[1] / "models" / "sentiment.joblib"
+RACINE = Path(__file__).resolve().parents[1]
+MODELE = RACINE / "models" / "sentiment.joblib"
+URI_REGISTRE = "models:/sentiment@champion"
 
 
 class PredictionModele(TypedDict):
@@ -52,11 +55,25 @@ def predict(texte: str) -> PredictionModele:
     return {"label": etiquette, "score": round(score, 4)}
 
 
+def predire_registre(texte: str) -> PredictionModele:
+    """Prédit avec le modèle qui porte l'alias champion, quel que soit son numéro de version."""
+    import mlflow
+
+    if not os.environ.get("MLFLOW_TRACKING_URI"):
+        mlflow.set_tracking_uri(f"sqlite:///{(RACINE / 'mlflow.db').as_posix()}")
+    pipeline = mlflow.sklearn.load_model(URI_REGISTRE)
+    score = float(pipeline.predict_proba([texte]).max())
+    return {"label": pipeline.predict([texte])[0], "score": round(score, 4)}
+
+
 def main() -> int:
-    if len(sys.argv) < 2:
+    arguments = sys.argv[1:]
+    registre = "--registre" in arguments
+    texte = " ".join(a for a in arguments if a != "--registre")
+    if not texte.strip():
         print(__doc__)
         return 2
-    resultat = predict(" ".join(sys.argv[1:]))
+    resultat = predire_registre(texte) if registre else predict(texte)
     print(f"{resultat['label']} (confiance {resultat['score']:.0%})")
     return 0
 

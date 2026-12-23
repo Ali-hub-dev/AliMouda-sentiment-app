@@ -1,0 +1,49 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py data/demo_reviews.csv
+    deps:
+    - path: data/demo_reviews.csv
+      hash: md5
+      md5: 02c2fbc7fef4364deeac586f9ce2a814
+      size: 24721
+    - path: src/prepare.py
+      hash: md5
+      md5: 982b21d999bae4e531749db6ed5b478a
+      size: 2036
+    params:
+      params.yaml:
+        prepare.seed: 42
+        prepare.test_size: 0.25
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 7b3baa78549802136e2f5b0e3f5533c5.dir
+      size: 18437
+      nfiles: 2
+  train:
+    cmd: python src/train.py --suivi
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 7b3baa78549802136e2f5b0e3f5533c5.dir
+      size: 18437
+      nfiles: 2
+    - path: src/train.py
+      hash: md5
+      md5: bb6d57d7a4505f0b6bec4db64c9c4bfc
+      size: 7056
+    params:
+      params.yaml:
+        train.min_df: 2
+        train.ngram_max: 2
+        train.seed: 42
+    outs:
+    - path: models/candidat.joblib
+      hash: md5
+      md5: a1e043821df5f23f23c0b7711c10e08f
+      size: 10241
+    - path: models/candidat_metrics.json
+      hash: md5
+      md5: ed67a8e8ec9abfc0d214f484b7f08f0e
+      size: 110

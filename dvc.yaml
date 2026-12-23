@@ -1,0 +1,25 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py data/demo_reviews.csv
+    deps:
+      - src/prepare.py
+      - data/demo_reviews.csv
+    params:
+      - prepare.seed
+      - prepare.test_size
+    outs:
+      - data/prepared
+  train:
+    cmd: python src/train.py --suivi
+    deps:
+      - src/train.py
+      - data/prepared
+    params:
+      - train.seed
+      - train.ngram_max
+      - train.min_df
+    outs:
+      - models/candidat.joblib
+    metrics:
+      - models/candidat_metrics.json:
+          cache: false

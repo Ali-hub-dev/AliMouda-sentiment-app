@@ -1,0 +1,7 @@
+{
+  "f1_macro": 0.7913,
+  "accuracy": 0.7917,
+  "recall_negative": 0.7826,
+  "n_train": 144,
+  "n_test": 48
+}

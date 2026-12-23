@@ -1,0 +1,12 @@
+prepare:
+  seed: 42
+  test_size: 0.25
+train:
+  seed: 42
+  ngram_max: 2     # taille maximale des n-grammes
+  min_df: 2        # nombre minimal d'avis contenant un terme
+promote:
+  model_name: sentiment
+  alias: champion
+  min_f1: 0.80     # seuil de promotion
+  metric: f1_macro
