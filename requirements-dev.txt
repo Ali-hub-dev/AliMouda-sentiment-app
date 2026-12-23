@@ -5,3 +5,4 @@ hypothesis==6.168.3
 ruff==0.16.9
 mypy==2.3.1
 pre-commit==4.6.2
+virtualenv==21.14.5  # dépendance de pre-commit : les suivantes exigent packaging>=26.3, refusé par Streamlit 1.39
