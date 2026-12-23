@@ -7,7 +7,7 @@
 | Démonstration (290 avis) | 58 | 316 | 0,879 | 0,931 | 7 |
 | Allociné (20 000 avis) | 4 000 | 149 529 | 0,920 | 0,911 | 318 |
 
-Le modèle conservé est celui d'Allociné. Il respecte les deux seuils de la fiche de cadrage du cas 3 :
+Le modèle conservé à la fin du TP2 est celui d'Allociné. Il respecte les deux seuils de la fiche de cadrage du cas 3 :
 F1 macro d'au moins 0,85 et rappel d'au moins 0,90 sur la classe négative.
 
 ## Analyse des erreurs
