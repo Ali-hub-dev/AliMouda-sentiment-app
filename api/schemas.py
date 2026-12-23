@@ -1,5 +1,9 @@
 """Contrats d'entrée et de sortie de l'API (Pydantic v2)."""
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+Etiquette = Literal["POSITIVE", "NEGATIVE", "INDETERMINE"]
 
 
 class PredictRequest(BaseModel):
@@ -7,10 +11,19 @@ class PredictRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=2000, description="Texte à classifier",
                       examples=["Livraison rapide, produit conforme, très satisfait"])
 
+    @field_validator("text")
+    @classmethod
+    def refuser_les_blancs(cls, texte: str) -> str:
+        """Même règle que predict() au TP2 : str.strip() ne doit pas tout retirer."""
+        if not texte.strip():
+            raise ValueError("le texte ne contient que des blancs")
+        return texte
+
 
 class PredictResponse(BaseModel):
     """Réponse de prédiction."""
-    label: str = Field(..., description="POSITIVE ou NEGATIVE")
+    label: Etiquette = Field(
+        ..., description="POSITIVE, NEGATIVE, ou INDETERMINE si la confiance est trop faible")
     score: float = Field(..., ge=0, le=1, description="Confiance de la classe prédite")
     text: str = Field(..., description="Aperçu du texte analysé (100 caractères)")
 

@@ -1,0 +1,21 @@
+text,attendu,difficulte,erreur_connue
+"Commande reçue en deux jours, emballage soigné",POSITIVE,,
+"Très content de cet achat, la qualité est au rendez-vous",POSITIVE,,
+"Le vendeur a répondu vite et a réglé mon problème",POSITIVE,,
+"Montage facile, la notice est claire",POSITIVE,,
+"Conforme à la photo, je recommande ce vendeur",POSITIVE,,
+"Excellent produit, léger et solide",POSITIVE,,
+"Deuxième achat ici et toujours satisfait",POSITIVE,,
+"L'écran est arrivé cassé et personne ne répond",NEGATIVE,,
+"Toujours pas livré après trois semaines d'attente",NEGATIVE,,
+"Remboursement refusé, je ne commanderai plus ici",NEGATIVE,,
+"Le tissu s'est déchiré dès le premier lavage",NEGATIVE,,
+"Il manque des pièces et la notice est incompréhensible",NEGATIVE,,
+"L'application plante à chaque ouverture",NEGATIVE,,
+"Pas déçu du tout, je recommande",POSITIVE,négation,
+"Je ne recommande pas ce produit",NEGATIVE,négation,"« recommande » pèse positif, la négation n'est pas comprise"
+"Bravo pour le colis écrasé, quel service impeccable",NEGATIVE,ironie,"ironie : « service impeccable » est lu au premier degré"
+"Livraison rapide, dommage que l'appareil ne fonctionne pas",NEGATIVE,avis mitigé,"sac de mots : le début positif l'emporte sur la conclusion"
+"Facture erronée au départ, mais finalement service client excellent",POSITIVE,avis mitigé,"sac de mots : le début négatif l'emporte sur la conclusion"
+"Un film bouleversant, porté par des acteurs remarquables",POSITIVE,autre domaine,
+"Scénario creux, je me suis ennuyé du début à la fin",NEGATIVE,autre domaine,
