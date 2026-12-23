@@ -71,6 +71,7 @@ Mesures et limites : `docs/RAPPORT_TP7.md`.
 | Mesurer les écarts entre groupes d'avis | `python src/biais.py` |
 | Rejouer le pipeline de données | `dvc repro` |
 | Promouvoir la meilleure expérience | `python src/promote.py` |
+| Lancer le pipeline Kubeflow | voir `docs/RAPPORT_TP8.md` |
 | Ouvrir MLflow | `mlflow ui --backend-store-uri sqlite:///mlflow.db` |
 
 Variables d'environnement, décrites dans `.env.example` : `API_URL` (adresse de l'API pour la page) et
@@ -97,6 +98,7 @@ sentiment-app/
 ├── api/              API FastAPI : contrat, seuil d'abstention, routes
 ├── ui/               page Streamlit, client HTTP, graphiques
 ├── rag/, llm/        assistant du cours : index, recherche, réponse citée, évaluation
+├── tp8/              pipeline d'entraînement Kubeflow, exécuté en local dans Docker
 ├── tests/            tests pytest
 ├── data/             exemples, jeu d'or, empreinte DVC du jeu de démonstration
 ├── models/           mesures versionnées ; les modèles restent hors de Git

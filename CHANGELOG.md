@@ -10,6 +10,7 @@ version publiée comme paquet.
 - Fiche modèle : `docs/fiche-modele.md`.
 - Images Docker de l'API et de la page, lancées par Compose avec MLflow en option ; `MODEL_PATH` indique le modèle.
 - Assistant du cours : RAG local avec citations vérifiées, abstention, évaluation et page de questions.
+- Pipeline d'entraînement Kubeflow, avec promotion ou refus signalé selon un seuil (`tp8/`).
 
 ## 0.6.0 (TP6) : le paquet
 
